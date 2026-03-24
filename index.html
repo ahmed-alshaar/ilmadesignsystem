@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ILMA Design System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-3.1.1.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        peacock: {
+                            900: '#0A192F',
+                            800: '#112240',
+                            700: '#233554',
+                            500: '#005A8D',
+                        },
+                        coconut: {
+                            50: '#F8F9FA',
+                            100: '#F1F3F5',
+                            200: '#E9ECEF',
+                        },
+                        sage: {
+                            400: '#8FB9A8',
+                            500: '#76A390',
+                            600: '#5D8D78',
+                        },
+                        ginger: {
+                            400: '#F2A65A',
+                            500: '#E88D39',
+                            600: '#CE7523',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+                        'glass-inner': 'inset 0 2px 4px 0 rgba(255, 255, 255, 0.1)',
+                    },
+                    backdropBlur: {
+                        'xs': '2px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A192F;
+            color: #F8F9FA;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .glass-input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #F8F9FA;
+        }
+        .glass-input:focus {
+            outline: none;
+            border-color: #8FB9A8;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A192F;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #233554;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8FB9A8;
+        }
+    </style>
+</head>
+<body class="w-full min-h-screen m-0 overflow-x-hidden selection:bg-sage-500 selection:text-white">
+
+    <!-- Navigation -->
+    <nav id="header" class="fixed w-full z-50 glass-panel border-b-0 border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sage-400 to-peacock-500 flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-wind text-white text-xl"></i>
+                    </div>
+                    <span class="font-display font-bold text-2xl tracking-wider text-white">ILMA</span>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#colors" class="text-coconut-100 hover:text-sage-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Colors</a>
+                        <a href="#typography" class="text-coconut-100 hover:text-sage-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Typography</a>
+                        <a href="#components" class="text-coconut-100 hover:text-sage-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Components</a>
+                        <a href="#icons" class="text-coconut-100 hover:text-sage-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Icons</a>
+                        <a href="#layouts" class="text-coconut-100 hover:text-sage-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Layouts</a>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div class="hidden lg:flex items-center glass-input rounded-full px-4 py-2">
+                        <i class="fa-solid fa-search text-coconut-200 text-sm"></i>
+                        <input type="text" placeholder="Search docs..." class="bg-transparent border-none focus:ring-0 text-sm ml-2 w-48 text-coconut-50 placeholder-coconut-200/50">
+                    </div>
+                    <button class="bg-sage-500 hover:bg-sage-600 text-peacock-900 font-semibold px-5 py-2 rounded-full transition-all shadow-[0_0_15px_rgba(143,185,168,0.3)] hover:shadow-[0_0_25px_rgba(143,185,168,0.5)]">
+                        Download Kit
+                    </button>
+                    <button class="md:hidden text-coconut-100 p-2">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-[80vh] flex items-center">
+        <!-- Abstract Background Elements -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-sage-500/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-peacock-500/20 rounded-full blur-[150px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel mb-8 border border-sage-500/30">
+                        <span class="w-2 h-2 rounded-full bg-sage-400 animate-pulse"></span>
+                        <span class="text-sm font-medium text-sage-400 tracking-wide uppercase">Design System v2.0</span>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-display font-bold tracking-tight mb-6 leading-tight">
+                        Breathe <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sage-400 to-coconut-50">Intelligence.</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-coconut-200/80 mb-10 leading-relaxed max-w-xl">
+                        The comprehensive design language for ILMA air purifiers. A tactile, glassmorphic interface that bridges the gap between sophisticated environmental technology and human-centric design.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="bg-coconut-50 text-peacock-900 px-8 py-4 rounded-xl font-semibold hover:bg-coconut-200 transition-colors flex items-center gap-2">
+                            Explore Components <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button class="glass-panel px-8 py-4 rounded-xl font-semibold hover:bg-white/10 transition-colors flex items-center gap-2 border border-white/20">
+                            View Guidelines
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="relative hidden lg:block h-[600px]">
+                    <!-- Hero App Mockup Composition -->
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[340px] h-[700px] glass-panel rounded-[3rem] border-8 border-peacock-800 shadow-2xl overflow-hidden z-20">
+                        <!-- Mock App Interface -->
+                        <div class="p-6 h-full flex flex-col relative">
+                            <div class="flex justify-between items-center mb-8">
+                                <span class="font-medium">Living Room</span>
+                                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="relative w-48 h-48 mx-auto mt-8 mb-12">
+                                <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2" />
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="#8FB9A8" stroke-width="4" stroke-dasharray="283" stroke-dashoffset="40" class="drop-shadow-[0_0_10px_rgba(143,185,168,0.5)]" />
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <span class="text-5xl font-display font-bold text-sage-400">12</span>
+                                    <span class="text-sm text-coconut-200/70">PM2.5 AQI</span>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4 mt-auto">
+                                <div class="glass-panel p-4 rounded-2xl">
+                                    <i class="fa-solid fa-droplet text-peacock-500 mb-2"></i>
+                                    <div class="text-2xl font-bold">45%</div>
+                                    <div class="text-xs text-coconut-200/70">Humidity</div>
+                                </div>
+                                <div class="glass-panel p-4 rounded-2xl">
+                                    <i class="fa-solid fa-temperature-half text-ginger-400 mb-2"></i>
+                                    <div class="text-2xl font-bold">22°</div>
+                                    <div class="text-xs text-coconut-200/70">Temp</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating Elements -->
+                    <div class="absolute top-20 right-0 glass-panel p-4 rounded-2xl z-30 animate-bounce" style="animation-duration: 3s;">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-sage-500 flex items-center justify-center">
+                                <i class="fa-solid fa-check text-peacock-900 text-xs"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm font-bold">Air Quality Excellent</div>
+                                <div class="text-xs text-coconut-200/70">Just now</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Color Palette Section -->
+    <section id="colors" class="py-24 border-t border-white/10 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16">
+                <h2 class="text-3xl md:text-4xl font-display font-bold mb-4">Color Palette</h2>
+                <p class="text-coconut-200/70 max-w-2xl">The ILMA color system is designed to evoke a sense of clean air, technology, and natural tranquility. Peacock Blue grounds the interface, while Sage Green provides positive reinforcement.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Peacock Blue -->
+                <div class="group">
+                    <div class="h-48 rounded-2xl bg-[#0A192F] mb-4 border border-white/10 shadow-lg relative overflow-hidden transition-transform group-hover:-translate-y-2">
+                        <div class="absolute inset-0 flex flex-col justify-end p-4 bg-gradient-to-t from-black/50 to-transparent">
+                            <span class="font-bold text-lg">Peacock Blue</span>
+                            <span class="text-sm font-mono opacity-80">#0A192F</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="h-12 rounded-lg bg-[#112240] flex items-center justify-center text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity">800</div>
+                        <div class="h-12 rounded-lg bg-[#233554] flex items-center justify-center text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity">700</div>
+                        <div class="h-12 rounded-lg bg-[#005A8D] flex items-center justify-center text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity">500</div>
+                    </div>
+                </div>
+
+                <!-- Coconut White -->
+                <div class="group">
+                    <div class="h-48 rounded-2xl bg-[#F8F9FA] mb-4 border border-white/10 shadow-lg relative overflow-hidden transition-transform group-hover:-translate-y-2">
+                        <div class="absolute inset-0 flex flex-col justify-end p-4 bg-gradient-to-t from-black/20 to-transparent">
+                            <span class="font-bold text-lg text-peacock-900">Coconut White</span>
+                            <span class="text-sm font-mono text-peacock-900/80">#F8F9FA</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="h-12 rounded-lg bg-[#F1F3F5] flex items-center justify-center text-xs font-mono text-peacock-900 opacity-0 group-hover:opacity-100 transition-opacity">100</div>
+                        <div class="h-12 rounded-lg bg-[#E9ECEF] flex items-center justify-center text-xs font-mono text-peacock-900 opacity-0 group-hover:opacity-100 transition-opacity">200</div>
+                    </div>
+                </div>
+
+                <!-- Sage Green -->
+                <div class="group">
+                    <div class="h-48 rounded-2xl bg-[#76A390] mb-4 border border-white/10 shadow-lg relative overflow-hidden transition-transform group-hover:-translate-y-2">
+                        <div class="absolute inset-0 flex flex-col justify-end p-4 bg-gradient-to-t from-black/40 to-transparent">
+                            <span class="font-bold text-lg">Sage Green</span>
+                            <span class="text-sm font-mono opacity-80">#76A390</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="h-12 rounded-lg bg-[#8FB9A8] flex items-center justify-center text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity">400</div>
+                        <div class="h-12 rounded-lg bg-[#5D8D78] flex items-center justify-center text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity">600</div>
+                    </div>
+                </div>
+
+                <!-- Ginger Orange -->
+                <div class="group">
+                    <div class="h-48 rounded-2xl bg-[#E88D39] mb-4 border border-white/10 shadow-lg relative overflow-hidden transition-transform group-hover:-translate-y-2">
+                        <div class="absolute inset-0 flex flex-col justify-end p-4 bg-gradient-to-t from-black/40 to-transparent">
+                            <span class="font-bold text-lg">Ginger Orange</span>
+                            <span class="text-sm font-mono opacity-80">#E88D39</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="h-12 rounded-lg bg-[#F2A65A] flex items-center justify-center text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity">400</div>
+                        <div class="h-12 rounded-lg bg-[#CE7523] flex items-center justify-center text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity">600</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Typography Section -->
+    <section id="typography" class="py-24 border-t border-white/10 bg-peacock-800/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16">
+                <h2 class="text-3xl md:text-4xl font-display font-bold mb-4">Typography</h2>
+                <p class="text-coconut-200/70 max-w-2xl">A dual-font system. Space Grotesk provides a technical, modern feel for headings and numbers, while Inter ensures maximum legibility for UI text and paragraphs.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Headings -->
+                <div class="glass-panel p-8 rounded-3xl">
+                    <div class="mb-8 border-b border-white/10 pb-4">
+                        <h3 class="text-xl font-medium text-sage-400">Display & Headings</h3>
+                        <p class="text-sm text-coconut-200/50 font-mono mt-1">Space Grotesk</p>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <div>
+                            <div class="text-[64px] font-display font-bold leading-none mb-2">Display</div>
+                            <div class="text-sm font-mono text-coconut-200/50">Bold 64px / Line Height 1.1</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-display font-bold mb-2">Heading 1</div>
+                            <div class="text-sm font-mono text-coconut-200/50">Bold 36px / Line Height 1.2</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-display font-semibold mb-2">Heading 2</div>
+                            <div class="text-sm font-mono text-coconut-200/50">SemiBold 24px / Line Height 1.3</div>
+                        </div>
+                        <div>
+                            <div class="text-xl font-display font-medium mb-2">Heading 3</div>
+                            <div class="text-sm font-mono text-coconut-200/50">Medium 20px / Line Height 1.4</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Body Text -->
+                <div class="glass-panel p-8 rounded-3xl">
+                    <div class="mb-8 border-b border-white/10 pb-4">
+                        <h3 class="text-xl font-medium text-sage-400">Body & UI</h3>
+                        <p class="text-sm text-coconut-200/50 font-mono mt-1">Inter</p>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <div>
+                            <div class="text-lg font-sans mb-2">Body Large - The quick brown fox jumps over the lazy dog.</div>
+                            <div class="text-sm font-mono text-coconut-200/50">Regular 18px / Line Height 1.5</div>
+                        </div>
+                        <div>
+                            <div class="text-base font-sans mb-2">Body Default - The quick brown fox jumps over the lazy dog.</div>
+                            <div class="text-sm font-mono text-coconut-200/50">Regular 16px / Line Height 1.5</div>
+                        </div>
+                        <div>
+                            <div class="text-sm font-sans mb-2">Body Small - The quick brown fox jumps over the lazy dog.</div>
+                            <div class="text-sm font-mono text-coconut-200/50">Regular 14px / Line Height 1.5</div>
+                        </div>
+                        <div>
+                            <div class="text-xs font-sans tracking-wider uppercase mb-2">Caption / Label</div>
+                            <div class="text-sm font-mono text-coconut-200/50">Medium 12px / Uppercase / Tracking 0.05em</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UI Components Section -->
+    <section id="components" class="py-24 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16">
+                <h2 class="text-3xl md:text-4xl font-display font-bold mb-4">UI Components</h2>
+                <p class="text-coconut-200/70 max-w-2xl">Glassmorphic elements combined with tactile interactions. Shadows and borders are used subtly to create depth against the deep Peacock Blue background.</p>
+            </div>
+
+            <!-- Buttons & Inputs Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+                
+                <!-- Buttons -->
+                <div class="glass-panel p-8 rounded-3xl">
+                    <h3 class="text-xl font-medium text-sage-400 mb-8 border-b border-white/10 pb-4">Buttons</h3>
+                    
+                    <div class="space-y-8">
+                        <!-- Primary -->
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                            <button class="w-full sm:w-auto bg-sage-500 hover:bg-sage-600 text-peacock-900 font-semibold px-6 py-3 rounded-xl transition-all shadow-[0_0_15px_rgba(143,185,168,0.2)] hover:shadow-[0_0_25px_rgba(143,185,168,0.4)]">
+                                Primary Action
+                            </button>
+                            <span class="text-sm text-coconut-200/50 font-mono">Primary / Sage</span>
+                        </div>
+                        
+                        <!-- Secondary -->
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                            <button class="w-full sm:w-auto bg-coconut-50 hover:bg-coconut-200 text-peacock-900 font-semibold px-6 py-3 rounded-xl transition-all">
+                                Secondary Action
+                            </button>
+                            <span class="text-sm text-coconut-200/50 font-mono">Secondary / Coconut</span>
+                        </div>
+
+                        <!-- Glass/Outline -->
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                            <button class="w-full sm:w-auto glass-panel hover:bg-white/10 text-white font-medium px-6 py-3 rounded-xl transition-all border border-white/20">
+                                Glass Action
+                            </button>
+                            <span class="text-sm text-coconut-200/50 font-mono">Tertiary / Glass</span>
+                        </div>
+
+                        <!-- Icon Buttons -->
+                        <div class="flex items-center gap-4 pt-4">
+                            <button class="w-12 h-12 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-colors border border-white/20">
+                                <i class="fa-solid fa-power-off"></i>
+                            </button>
+                            <button class="w-12 h-12 rounded-full bg-sage-500 text-peacock-900 flex items-center justify-center hover:bg-sage-600 transition-colors shadow-lg">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                            <button class="w-12 h-12 rounded-full bg-ginger-500 text-white flex items-center justify-center hover:bg-ginger-600 transition-colors shadow-lg">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Elements -->
+                <div class="glass-panel p-8 rounded-3xl">
+                    <h3 class="text-xl font-medium text-sage-400 mb-8 border-b border-white/10 pb-4">Input Fields</h3>
+                    
+                    <div class="space-y-6">
+                        <!-- Standard Input -->
+                        <div>
+                            <label class="block text-xs font-medium text-coconut-200/70 uppercase tracking-wider mb-2">Device Name</label>
+                            <input type="text" value="Living Room Purifier" class="w-full glass-input rounded-xl px-4 py-3 text-sm transition-colors">
+                        </div>
+                        
+                        <!-- Input with Icon -->
+                        <div>
+                            <label class="block text-xs font-medium text-coconut-200/70 uppercase tracking-wider mb-2">Location</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                    <i class="fa-solid fa-location-dot text-coconut-200/50"></i>
+                                </div>
+                                <input type="text" placeholder="Enter room name" class="w-full glass-input rounded-xl pl-10 pr-4 py-3 text-sm transition-colors">
+                            </div>
+                        </div>
+
+                        <!-- Dropdown/Select -->
+                        <div>
+                            <label class="block text-xs font-medium text-coconut-200/70 uppercase tracking-wider mb-2">Operating Mode</label>
+                            <div class="relative">
+                                <select class="w-full glass-input rounded-xl px-4 py-3 text-sm appearance-none cursor-pointer">
+                                    <option class="bg-peacock-800">Auto Mode</option>
+                                    <option class="bg-peacock-800">Sleep Mode</option>
+                                    <option class="bg-peacock-800">Turbo Mode</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
+                                    <i class="fa-solid fa-chevron-down text-coconut-200/50 text-xs"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Toggles & Checkboxes -->
+                        <div class="flex items-center justify-between pt-2">
+                            <span class="text-sm text-coconut-100">Child Lock</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" value="" class="sr-only peer" checked>
+                                <div class="w-11 h-6 bg-peacock-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sage-500 border border-white/10"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cards & Tiles -->
+            <div class="mb-8">
+                <h3 class="text-xl font-medium text-sage-400 mb-8 border-b border-white/10 pb-4">Cards & Tiles</h3>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Data Card -->
+                <div class="glass-panel p-6 rounded-3xl relative overflow-hidden group hover:border-sage-500/50 transition-colors cursor-pointer">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-sage-500/10 rounded-full -mr-16 -mt-16 blur-2xl transition-transform group-hover:scale-150"></div>
+                    
+                    <div class="flex justify-between items-start mb-6 relative z-10">
+                        <div class="w-12 h-12 rounded-2xl bg-peacock-800/80 border border-white/10 flex items-center justify-center text-sage-400">
+                            <i class="fa-solid fa-wind text-xl"></i>
+                        </div>
+                        <span class="text-xs font-medium px-2 py-1 rounded-full bg-sage-500/20 text-sage-400 border border-sage-500/30">Good</span>
+                    </div>
+                    
+                    <div class="relative z-10">
+                        <h4 class="text-coconut-200/70 text-sm font-medium mb-1">PM2.5 Level</h4>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl font-display font-bold text-white">12</span>
+                            <span class="text-sm text-coconut-200/50">µg/m³</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alert Card -->
+                <div class="glass-panel p-6 rounded-3xl relative overflow-hidden group hover:border-ginger-500/50 transition-colors cursor-pointer">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-ginger-500/10 rounded-full -mr-16 -mt-16 blur-2xl transition-transform group-hover:scale-150"></div>
+                    
+                    <div class="flex justify-between items-start mb-6 relative z-10">
+                        <div class="w-12 h-12 rounded-2xl bg-peacock-800/80 border border-white/10 flex items-center justify-center text-ginger-400">
+                            <i class="fa-solid fa-filter text-xl"></i>
+                        </div>
+                        <span class="w-2 h-2 rounded-full bg-ginger-500 animate-pulse"></span>
+                    </div>
+                    
+                    <div class="relative z-10">
+                        <h4 class="text-coconut-200/70 text-sm font-medium mb-1">Filter Status</h4>
+                        <div class="flex items-baseline gap-2 mb-2">
+                            <span class="text-4xl font-display font-bold text-white">15</span>
+                            <span class="text-sm text-coconut-200/50">% remaining</span>
+                        </div>
+                        <div class="w-full bg-peacock-800 rounded-full h-1.5 mt-2">
+                            <div class="bg-ginger-500 h-1.5 rounded-full" style="width: 15%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Tile -->
+                <div class="glass-panel p-6 rounded-3xl relative overflow-hidden flex flex-col items-center justify-center text-center group hover:bg-white/5 transition-colors cursor-pointer border-dashed border-2 border-white/20 hover:border-sage-400/50 min-h-[200px]">
+                    <div class="w-14 h-14 rounded-full bg-peacock-800 border border-white/10 flex items-center justify-center text-coconut-200 group-hover:text-sage-400 group-hover:scale-110 transition-all mb-4 shadow-lg">
+                        <i class="fa-solid fa-plus text-xl"></i>
+                    </div>
+                    <h4 class="text-white font-medium mb-1">Add Device</h4>
+                    <p class="text-xs text-coconut-200/60 max-w-[150px]">Connect a new ILMA purifier to your network</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Dashboards/Layouts -->
+    <section id="layouts" class="py-24 border-t border-white/10 bg-peacock-800/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16">
+                <h2 class="text-3xl md:text-4xl font-display font-bold mb-4">Device Switcher & Layouts</h2>
+                <p class="text-coconut-200/70 max-w-2xl">Examples of how components come together to form complex, data-rich interfaces for device management.</p>
+            </div>
+
+            <!-- Complex Dashboard Layout -->
+            <div class="glass-panel rounded-[2.5rem] p-4 md:p-8 border border-white/10 shadow-2xl relative overflow-hidden">
+                <!-- Header area of mock dashboard -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
+                    <div>
+                        <h3 class="text-2xl font-display font-bold">Home Overview</h3>
+                        <p class="text-sm text-coconut-200/60">3 Active Devices • Excellent Air Quality</p>
+                    </div>
+                    
+                    <!-- Device Switcher Pills -->
+                    <div class="flex bg-peacock-900/50 p-1.5 rounded-full border border-white/5">
+                        <button class="px-6 py-2 rounded-full bg-sage-500 text-peacock-900 font-medium text-sm shadow-md">All Rooms</button>
+                        <button class="px-6 py-2 rounded-full text-coconut-200 hover:text-white font-medium text-sm transition-colors">Living Room</button>
+                        <button class="px-6 py-2 rounded-full text-coconut-200 hover:text-white font-medium text-sm transition-colors">Bedroom</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Main Chart Area -->
+                    <div class="lg:col-span-2 glass-panel rounded-3xl p-6 bg-peacock-900/40">
+                        <div class="flex justify-between items-center mb-6">
+                            <h4 class="font-medium text-coconut-100">Air Quality History (AQI)</h4>
+                            <select class="bg-transparent border-none text-sm text-sage-400 focus:ring-0 cursor-pointer">
+                                <option>Last 24 Hours</option>
+                                <option>Last 7 Days</option>
+                            </select>
+                        </div>
+                        <div id="aqi-chart" class="w-full h-[300px]"></div>
+                    </div>
+
+                    <!-- Right Sidebar Stats -->
+                    <div class="space-y-6">
+                        <!-- Stat 1 -->
+                        <div class="glass-panel rounded-3xl p-6 bg-gradient-to-br from-peacock-800/50 to-transparent">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-10 h-10 rounded-xl bg-peacock-900 flex items-center justify-center text-sage-400">
+                                    <i class="fa-solid fa-leaf"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-coconut-200/60 uppercase tracking-wider">Total Purified</div>
+                                    <div class="font-medium">Today</div>
+                                </div>
+                            </div>
+                            <div class="flex items-end gap-2">
+                                <span class="text-4xl font-display font-bold">2.4</span>
+                                <span class="text-coconut-200/60 mb-1">Million Liters</span>
+                            </div>
+                        </div>
+
+                        <!-- Device List -->
+                        <div class="glass-panel rounded-3xl p-6">
+                            <h4 class="font-medium text-coconut-100 mb-4 text-sm uppercase tracking-wider">Active Devices</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-3 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors cursor-pointer border border-transparent hover:border-white/10">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-2 h-2 rounded-full bg-sage-500"></div>
+                                        <span class="text-sm font-medium">Living Room ILMA</span>
+                                    </div>
+                                    <span class="text-xs text-coconut-200/60">Auto</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors cursor-pointer border border-transparent hover:border-white/10">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-2 h-2 rounded-full bg-sage-500"></div>
+                                        <span class="text-sm font-medium">Master Bedroom</span>
+                                    </div>
+                                    <span class="text-xs text-coconut-200/60">Sleep</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors cursor-pointer border border-transparent hover:border-white/10 opacity-60">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-2 h-2 rounded-full bg-peacock-500"></div>
+                                        <span class="text-sm font-medium">Office</span>
+                                    </div>
+                                    <span class="text-xs text-coconut-200/60">Standby</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer" class="border-t border-white/10 bg-[#060F1E] pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sage-400 to-peacock-500 flex items-center justify-center">
+                            <i class="fa-solid fa-wind text-white text-sm"></i>
+                        </div>
+                        <span class="font-display font-bold text-xl tracking-wider text-white">ILMA Design</span>
+                    </div>
+                    <p class="text-coconut-200/60 text-sm max-w-md mb-8 leading-relaxed">
+                        A comprehensive design system documentation for building premium, glassmorphic interfaces for environmental control applications.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-coconut-200 hover:text-sage-400 transition-colors">
+                            <i class="fa-brands fa-figma"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-coconut-200 hover:text-sage-400 transition-colors">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-coconut-200 hover:text-sage-400 transition-colors">
+                            <i class="fa-brands fa-dribbble"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-medium text-white mb-6">Resources</h4>
+                    <ul class="space-y-4 text-sm text-coconut-200/70">
+                        <li><a href="#" class="hover:text-sage-400 transition-colors">Figma UI Kit</a></li>
+                        <li><a href="#" class="hover:text-sage-400 transition-colors">Component Library</a></li>
+                        <li><a href="#" class="hover:text-sage-400 transition-colors">Icon Set</a></li>
+                        <li><a href="#" class="hover:text-sage-400 transition-colors">Brand Guidelines</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-medium text-white mb-6">System</h4>
+                    <ul class="space-y-4 text-sm text-coconut-200/70">
+                        <li><a href="#" class="hover:text-sage-400 transition-colors">Release Notes</a></li>
+                        <li><a href="#" class="hover:text-sage-400 transition-colors">Accessibility</a></li>
+                        <li><a href="#" class="hover:text-sage-400 transition-colors">Tokens</a></li>
+                        <li><a href="#" class="hover:text-sage-400 transition-colors">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-coconut-200/50">© 2024 ILMA Technologies. All rights reserved.</p>
+                <div class="flex gap-6 text-xs text-coconut-200/50">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Plotly Chart Script -->
+    <script>
+        window.addEventListener('load', function() {
+            try {
+                const data = [{
+                    x: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '24:00'],
+                    y: [15, 12, 28, 22, 18, 14, 11],
+                    type: 'scatter',
+                    mode: 'lines+markers',
+                    line: {
+                        color: '#8FB9A8',
+                        width: 3,
+                        shape: 'spline'
+                    },
+                    marker: {
+                        color: '#0A192F',
+                        size: 8,
+                        line: {
+                            color: '#8FB9A8',
+                            width: 2
+                        }
+                    },
+                    fill: 'tozeroy',
+                    fillcolor: 'rgba(143, 185, 168, 0.1)'
+                }];
+
+                const layout = {
+                    plot_bgcolor: 'transparent',
+                    paper_bgcolor: 'transparent',
+                    margin: { t: 10, r: 10, b: 40, l: 40 },
+                    xaxis: {
+                        showgrid: false,
+                        tickfont: { color: 'rgba(248, 249, 250, 0.5)' },
+                        linecolor: 'rgba(255, 255, 255, 0.1)'
+                    },
+                    yaxis: {
+                        showgrid: true,
+                        gridcolor: 'rgba(255, 255, 255, 0.05)',
+                        tickfont: { color: 'rgba(248, 249, 250, 0.5)' },
+                        linecolor: 'transparent'
+                    },
+                    showlegend: false,
+                    hovermode: 'x unified'
+                };
+
+                const config = {
+                    responsive: true,
+                    displayModeBar: false
+                };
+
+                Plotly.newPlot('aqi-chart', data, layout, config);
+            } catch(e) {
+                console.error('Error rendering chart:', e);
+            }
+        });
+    </script>
+</body>
+</html>
